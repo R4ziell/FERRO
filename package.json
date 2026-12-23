@@ -3,8 +3,8 @@
   "private": true,
   "version": "3.0.5",
   "scripts": {
-    "sync": "cap sync",
-    "test": "node scripts/build.mjs && node scripts/validate-artifact.mjs && node scripts/check.mjs && node scripts/upgrade.mjs && node scripts/notifications.mjs && node scripts/fitness.mjs && node scripts/cardio.mjs && node scripts/activity-dom.mjs"
+    "dev": "node scripts/preview.mjs",
+    "test": "node --test scripts/check.test.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.7.1",
