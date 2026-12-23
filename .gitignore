@@ -1,0 +1,27 @@
+# dependências e saídas de build
+node_modules/
+dist/
+
+# segredos e chaves de assinatura (nunca versionar)
+.env
+.env.*
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+google-services.json
+GoogleService-Info.plist
+local.properties
+
+# pacotes gerados
+*.apk
+*.aab
+*.ipa
+*.zip
+
+# editor e sistema
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
