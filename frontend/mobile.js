@@ -1,7 +1,9 @@
 'use strict'
 // Apenas a ponte instalada pelo Capacitor. A versão web conserva o login hospedado.
 const Mobile=(()=>{
- const cap=window.Capacitor, native=!!cap?.isNativePlatform?.(),platform=native?cap.getPlatform():'web'
+ // O contêiner de desenvolvimento carrega a PWA local sem o plugin Ferro original.
+ const localWeb=location.protocol==='http:'&&location.hostname==='127.0.0.1'
+ const cap=window.Capacitor,native=!localWeb&&!!cap?.isNativePlatform?.(),platform=native?cap.getPlatform():'web'
  const call=(method,opts={},plugin='Ferro')=>cap.nativePromise(plugin,method,opts)
  const base='https://ferro-treino-rz.danieljuniorsap.chatgpt.site'
  let vault={},audio

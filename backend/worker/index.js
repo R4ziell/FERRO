@@ -43,7 +43,9 @@ async function account(req,env,url,ctx){
  if(Number(req.headers.get('content-length'))>1800000)return json(413,{})
  let raw=await req.text()
  if(new TextEncoder().encode(raw).length>1800000)return json(413,{})
- let b=JSON.parse(raw)
+ let b
+ try{b=JSON.parse(raw)}catch{return json(400,{error:'invalid_json'})}
+ if(!b||typeof b!=='object'||Array.isArray(b))return json(400,{error:'invalid_body'})
  if(op==='pushReceipt'&&!mobile&&raw.length<140)return pushReceipt(b,sql,Date.now())
  const device=b.device
  if(typeof device!=='string'||!/^[0-9a-f-]{36}$/.test(device))return deny()
@@ -91,7 +93,10 @@ async function account(req,env,url,ctx){
    return ok({})
  }
  if(op==='save'){
- if(!b.data?.plans?.length||!Array.isArray(b.data.history))return json(400,{})
+ const plans=b.data?.plans
+ if(!Array.isArray(plans)||!plans.length||!Array.isArray(b.data.history)||
+    !plans.every(p=>typeof p?.id==='string'&&p.id&&Array.isArray(p.ex)&&p.ex.length)||
+    !Number.isSafeInteger(b.rev)||b.rev<0)return json(400,{error:'invalid_save'})
  let r=await sql('UPDATE athletes SET payload=?, rev=rev+1 WHERE owner=? AND code=? AND rev=?',JSON.stringify(b.data),who,src,b.rev).run()
  if(r.meta.changes&&b.data.iron?.notifications)await sql('UPDATE push_devices SET prefs=? WHERE athlete=? AND EXISTS(SELECT 1 FROM athletes WHERE code=? AND rev=?)',pushPrefs(b.data.iron.notifications),src,src,Number(b.rev)+1).run().catch(()=>{})
  return r.meta.changes?ok({rev:Number(b.rev)+1}):json(409,{})

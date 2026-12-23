@@ -1,6 +1,6 @@
 'use strict';
 let customCycle=false,ready=false,me={},revision=0,pushing=false,delay,undoEx=[],dragIndex,old,peers=[],previewPlans
-const link='https://ferro-treino-rz.danieljuniorsap.chatgpt.site',ls=localStorage
+const link=Mobile.native?Mobile.base:location.origin,ls=localStorage
 const action=(k,t,v='')=>btn(k,t,'','secondary',v),choices=(key,list,val)=>'<select name="'+key+'">'+list.map(n=>'<option '+(n===val?'selected':'')+'>'+e(n)+'</option>').join('')+'</select>'
 const signin='<a class="primary enter" target="_top" href="/signin-with-chatgpt?return_to=%2F">Entrar ou criar conta com ChatGPT</a>'
 const signout='<a class="enter secondary" target="_top" href="/signout-with-chatgpt?return_to=%2F">Sair do ChatGPT</a>'
@@ -30,6 +30,7 @@ async function push(){
 }
 function gate(content){main.innerHTML='<section class="panel entrance"><div class="eyebrow">FERRO / DIÁRIO DE TREINO</div><h1>Tua ficha.<br>Teu ritmo.</h1>'+content+'</section>'}
 async function boot(join=false){
+ if(inviteHash&&!sessionToken&&!join)return accessForm('register')
  if(Mobile.native&&!sessionToken)return accessForm()
  if(typeof location!=='undefined'&&(location.hash==='#entrar'||ls.getItem(signedOutKey))&&!sessionToken&&!join){if(!inviteHash)history.replaceState(null,'','/');return accessForm(inviteHash?'register':'login')}
  try{me=await api(join==='resume'?'resume':join?'join':'open',join===true?{consent:true}:{})}
@@ -149,7 +150,7 @@ document.addEventListener('click',async ev=>{
  let t=ev.target.closest('[data-a]');if(!t)return
  let {a,v}=t.dataset
  try{
- if(a==='share')return pop('Compartilhar o Ferro','<img style="display:block;width:210px;max-width:100%;margin:auto" src="./share.svg"><input readonly value="'+link+'">'+action('copyID','Copiar link','url'))
+ if(a==='share')return pop('Compartilhar o Ferro',(link===Mobile.base?'<img style="display:block;width:210px;max-width:100%;margin:auto" src="./share.svg">':'')+'<input readonly value="'+link+'">'+action('copyID','Copiar link','url'))
  if(a==='copyID'){await navigator.clipboard.writeText(v?link:me.code);return flash('Copiado')}
  if(!ready){if(a==='resumeHere')return await boot('resume');if(a==='join'){t.disabled=true;try{await boot(true)}finally{t.disabled=false}return}if(a==='retry')location.reload();if(a==='close')modal.close();return}
  let peer=peers[+v]?.peer

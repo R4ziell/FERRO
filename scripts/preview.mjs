@@ -2,20 +2,10 @@ import { readFile, readdir } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { fileURLToPath } from 'node:url'
 import { extname, relative, join, sep } from 'node:path'
+import { types } from './types.mjs'
 
 const root = new URL('../frontend/', import.meta.url)
 const rootPath = fileURLToPath(root)
-const types = {
-  '.html': 'text/html; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-  '.webmanifest': 'application/manifest+json',
-  '.webp': 'image/webp',
-  '.png': 'image/png',
-  '.svg': 'image/svg+xml',
-  '.ttf': 'font/ttf',
-  '.txt': 'text/plain; charset=utf-8',
-}
 
 export async function preview() {
   const files = new Map()

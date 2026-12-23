@@ -13,3 +13,6 @@ coverage/
 *.pem
 .DS_Store
 Thumbs.db
+.ferro/
+test-results/
+playwright-report/

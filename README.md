@@ -2,37 +2,38 @@
 
 Diário de treino em português para planejar sessões, registrar musculação e cardio, acompanhar a recuperação e compartilhar atividades com amigos.
 
-**Versão 3.0.5 · Prévia web disponível**
+**3.0.5 · Desenvolvimento local**
 
-Este repositório contém a interface web/PWA, o código do Cloudflare Worker e as migrações do banco D1. O pacote recebido está incompleto. Login, sincronização e recursos sociais dependem da API hospedada.
+## Começar
 
-## Abrir a interface
-
-Use Node.js 24 atualizado (24.2 ou superior na série 24). Na raiz do projeto, execute
+Com Node.js 24 atualizado e npm, execute na raiz do repositório
 
 ```sh
+npm ci
 npm run dev
 ```
 
-Abra [127.0.0.1:4173](http://127.0.0.1:4173/) e encerre com Ctrl+C. A prévia usa apenas módulos do Node. A variável `PORT` permite trocar a porta.
+Abra [127.0.0.1:8787](http://127.0.0.1:8787/) e selecione **Concordar e criar meu perfil**. O servidor usa um administrador fictício e um banco D1 local. Use apenas dados de teste. Encerre com Ctrl+C e reinicie após editar os arquivos.
 
-A prévia serve apenas `frontend/`. Chamadas a `/api/` recebem HTTP 503 e a interface pode permanecer na tela de acesso. Use dados fictícios. Se o navegador mostrar uma versão antiga, remova o service worker **da origem local** nas ferramentas do navegador e recarregue.
+Para cadastrar outro atleta, abra **Convidar**, use um endereço fictício e copie o link e o código de verificação de **Prefiro enviar pelo webmail**. Abra o link em outro perfil de navegador no mesmo computador. O envio de e-mail é manual.
 
-## Verificar o projeto
-
-```sh
-npm test
-```
-
-Os testes conferem a sintaxe dos arquivos JavaScript, aplicam as migrações em SQLite na memória e solicitam os recursos da página ao servidor local. A execução dispensa instalação de dependências. A suíte original de integração e os projetos nativos estão ausentes.
+| Comando | Resultado |
+| --- | --- |
+| `npm run dev -- --guest` | Login por e-mail em [127.0.0.1:8788](http://127.0.0.1:8788/) com o mesmo banco. Encerre o servidor anterior antes de alternar. |
+| `npm run preview` | Prévia estática na porta 4173, sem API |
+| `npm run build` | Worker com recursos da PWA em `dist/worker.mjs` |
+| `npm test` | Testes de sintaxe, migrações, servidor e API |
+| `npx playwright install chromium` | Instalação do navegador para testes |
+| `npm run test:browser` | Cadastro por convite e retomada de treino |
+| `npm run mobile -- android` ou `npm run mobile -- ios` | Projeto Capacitor para carregar a PWA local |
 
 ## Onde trabalhar
 
 | Caminho | Conteúdo |
 | --- | --- |
 | [frontend/](frontend/) | HTML, estilos, scripts, imagens, fontes e instalação da PWA |
-| [backend/worker/](backend/worker/) | Rotas da API, identidade, comunidade e notificações |
+| [backend/worker/](backend/worker/) | API, identidade, comunidade e notificações |
 | [backend/drizzle/](backend/drizzle/) | Migrações SQL em ordem numérica |
-| [scripts/](scripts/) | Servidor de prévia e testes locais |
+| [scripts/](scripts/) | Build, servidores locais, geração dos projetos móveis e testes |
 
-Consulte o [guia técnico](docs/desenvolvimento.md) para localizar módulos e recuperar o ambiente completo. O [guia de uso da versão 3.0.2](docs/uso.md) registra os fluxos de treino, permissões e estimativas descritos anteriormente.
+O [guia técnico](docs/desenvolvimento.md) explica a identidade simulada, a persistência, os requisitos móveis e o que falta para produção. O [guia de uso da 3.0.2](docs/uso.md) preserva os fluxos descritos na versão anterior.

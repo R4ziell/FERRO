@@ -12,11 +12,36 @@
 | Comunidade e avisos | `community.js`, `club.js`, `alerts.js` |
 | Integração com Capacitor | `mobile.js` |
 
-No navegador, [mobile.js](../frontend/mobile.js) usa a API da mesma origem. No modo nativo, a ponte aponta para um domínio remoto fixo em `/api/mobile/`. Revise esse destino antes de testar em um aparelho.
+## Ambiente local
 
-## API e banco
+[O build](../scripts/build.mjs) reúne os quatro scripts do Worker no mesmo escopo, importa o transporte Web Push e incorpora os recursos de `frontend/` em base64. Ao incluir uma nova extensão, atualize [os tipos MIME](../scripts/types.mjs). O comando `npm run build` gera o módulo sem o administrador simulado.
 
-[O Worker](../backend/worker/index.js) encaminha `/api/*` para o manipulador de contas e espera um mapa chamado `assets` para responder às demais rotas. O código chama funções de outros arquivos sem importações explícitas. O módulo de notificações também depende de `FerroTransport`. Carregar apenas o arquivo de entrada deixa essas referências sem definição.
+[O servidor local](../scripts/dev.mjs) monta o mesmo módulo em memória no Miniflare. Uma camada exclusiva do simulador remove os cabeçalhos de identidade enviados pelo cliente e, no modo padrão, simula o administrador para a web sem sessão. Requisições móveis e sessões por e-mail usam o fluxo de autenticação do Worker. O modo `--guest` desliga a identidade fictícia. O login externo com ChatGPT não está disponível. O simulador bloqueia requisições externas do Worker. Recursos do navegador, como mapas, podem usar a internet.
+
+- O servidor escuta em `127.0.0.1`. A variável `PORT` altera a porta. Não exponha o administrador de desenvolvimento na rede.
+- As migrações em [backend/drizzle](../backend/drizzle/) são aplicadas em ordem e registradas em `local_migrations`. Use o separador `--> statement-breakpoint` entre instruções. Para alterar o esquema, crie outro arquivo numerado.
+- Os dados do D1 ficam em `.ferro/d1/`. O navegador mantém dados adicionais por origem. Para começar do zero, encerre o servidor, renomeie a pasta do banco para preservar a cópia e use um perfil novo do navegador.
+- Após alterações, reinicie o servidor. Se a interface permanecer antiga, limpe o cache do service worker da origem local. Para distribuir alterações, atualize as versões em `index.html` e `sw.js`.
+
+## Testes
+
+`npm test` usa bancos descartáveis, incluindo um teste que reinicia o simulador para conferir a persistência. O teste Playwright inicia seu próprio servidor e usa dois contextos de navegador. Para usar o Chrome instalado no Windows em vez do Chromium do Playwright, rode no PowerShell
+
+```powershell
+$env:FERRO_BROWSER = 'chrome'
+npm run test:browser
+```
+
+## Aplicativos de desenvolvimento
+
+Os comandos móveis criam ou sincronizam projetos gerados em `.ferro/mobile/` com identificador `app.ferro.treino.dev`. Mantenha `npm run dev` ativo. Se trocar a porta, use a mesma variável `PORT` na geração. Os projetos carregam a interface por HTTP local e usam as APIs web. Não distribua esses projetos.
+
+- **Android** — Com Android Studio, JDK e SDK instalados, execute `npm run mobile -- android`, abra `.ferro/mobile/android` e conecte o emulador ou aparelho por `adb reverse tcp:8787 tcp:8787`. Execute a variante de depuração.
+- **iOS** — No Mac, execute `npm run mobile -- ios` e abra `.ferro/mobile/ios/App/App.xcodeproj` no Xcode. Use o simulador na mesma máquina que o servidor.
+
+O pacote original não trouxe o plugin Ferro. Para recuperar o comportamento nativo, faltam o cofre de credenciais, a gravação em segundo plano, a exportação de saúde e os avisos sociais. Confira as chamadas em `mobile.js`, `activity.js`, `alerts.js` e `access.js`. Fora do modo web local, a ponte original aponta para o domínio remoto fixado em `mobile.js`.
+
+## Antes de publicar
 
 | Configuração | Uso |
 | --- | --- |
@@ -26,11 +51,6 @@ No navegador, [mobile.js](../frontend/mobile.js) usa a API da mesma origem. No m
 
 Mantenha segredos fora do Git. O código usa cabeçalhos de identidade fornecidos pela hospedagem. Antes de publicar, confirme que o serviço de entrada autentica o usuário e impede que o cliente forneça esses cabeçalhos diretamente.
 
-## Recuperar o ambiente completo
+Configure o D1 e aplique as migrações no ambiente de destino. Valide o domínio do transporte Web Push em `notifications.js`, o QR de compartilhamento, as sessões e o envio de notificações em homologação. O build local não faz deploy.
 
-1. Obtenha o processo original de build da 3.0.5, inclusive `scripts/build.mjs`, a configuração do Worker e os testes originais. Confira como ele monta os recursos, reúne os módulos e inclui o transporte de notificações. Adapte os caminhos antigos de `public/`, `worker/` e `drizzle/` à árvore atual.
-2. Use `npm ci` na raiz para instalar as dependências preservadas pelo lockfile. Configure uma instância D1 de desenvolvimento e valide as migrações ali. O teste local usa SQLite vazio e não exercita o runtime D1.
-3. Valide acesso, recuperação e sincronização com contas descartáveis antes de testar comunidade e notificações. Registre a versão, o navegador, os passos, o resultado esperado e o observado em cada falha. Remova informações pessoais e credenciais dos registros.
-4. Para retomar Android e iOS, recupere `capacitor.config.json`, `android/` e `ios/` com os plugins personalizados antes de executar a sincronização do Capacitor.
-
-Os ZIPs e o README anterior continuam no commit `2d114ca`. O comando `git show 2d114ca:README.md` exibe as instruções antigas. O manifesto importado no commit `5d12212` registra os nomes dos scripts de teste que faltam.
+Os ZIPs e o README anterior continuam no commit `2d114ca`. O manifesto importado em `5d12212` registra os scripts originais ausentes.
