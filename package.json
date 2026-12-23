@@ -1,0 +1,27 @@
+{
+  "name": "ferro-mobile",
+  "private": true,
+  "version": "3.0.5",
+  "scripts": {
+    "sync": "cap sync",
+    "test": "node scripts/build.mjs && node tests/validate-artifact.mjs && node tests/check.mjs && node tests/upgrade.mjs && node tests/notifications.mjs && node tests/fitness.mjs && node tests/cardio.mjs && node tests/activity-dom.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/cli": "^8.7.1",
+    "@capacitor/core": "^8.7.1",
+    "@capacitor/filesystem": "^8.1.7",
+    "@capacitor/haptics": "^8.0.3",
+    "@capacitor/ios": "^8.7.1",
+    "@capacitor/local-notifications": "^8.3.2",
+    "@capacitor/share": "^8.0.4"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.2.9",
+    "jsdom": "^26.1.0",
+    "@block65/webcrypto-web-push": "2.0.0",
+    "esbuild": "0.28.2",
+    "http_ece": "1.2.1"
+  },
+  "type": "module"
+}
