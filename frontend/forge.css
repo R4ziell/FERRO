@@ -1,0 +1,108 @@
+/* FERRO 3 · componentes compartilhados */
+:root[data-forge=obsidian]{--bg:#09090e;--card:#181821;--acid:#bbacfc;--line:#363349}
+:root[data-forge=blood]{--bg:#100708;--card:#211316;--acid:#ff4d57;--line:#4c2327}
+:root[data-forge=steel]{--bg:#10161c;--card:#1c2730;--acid:#aecfee;--line:#394b60}
+:root[data-forge=gold]{--bg:#0e0d0b;--card:#211f18;--acid:#ebc577;--line:#493e28}
+:root[data-forge=mono]{--bg:#101010;--card:#191919;--acid:#eeeeee;--line:#414141;--muted:#b9b9b9}
+:root[data-forge=black]{--bg:#000;--card:#080808;--acid:#ff7171;--line:#262626}
+:root[data-forge]:not([data-forge=""]) :is(body,header,nav){background:var(--bg)}
+:root[data-forge]:not([data-forge=""]) :is(dialog,.dialogTop,.panel:not(.hero)){background-color:var(--card)}
+.feBar,.feQuick,.feStrip,.feBy,.fePins{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.feStrip{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--acid);padding:12px 16px;border-radius:12px;margin-top:20px}
+.feXP{flex:1;min-width:min(240px,100%)}.feXP .meter{margin:10px 0 0}.feXP button{margin:8px 5px 0 0}
+.feBar>button,.feQuick>button{width:auto;min-height:42px;margin:0;padding:9px 14px;line-height:1.25;font-size:.87rem;max-width:100%;overflow-wrap:anywhere}
+.feQuick{gap:5px}.feQuick>button{flex:1;padding:5px;font-size:.78rem;min-width:49px}
+.feQuick>small{font-size:.68rem;color:var(--muted)}
+.feFigures{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:1px;border-radius:11px;overflow:hidden;background:var(--line);border:1px solid var(--line);margin:16px 0}
+.feFigures div{padding:12px;background:var(--card);min-width:0}.feFigures b{font-size:1.14rem;letter-spacing:-.035em}
+.feFigures small,.feBy small,.fePins small,.feMedals small{display:block;color:var(--muted);font-size:.78rem;overflow-wrap:anywhere}
+.feFold{margin:12px 0;border-top:1px solid var(--line);padding:6px 0;overflow-wrap:anywhere}
+.feFold summary{padding:11px 0;cursor:pointer;font-weight:700}.feFold summary::marker{color:var(--acid)}
+.feFold .secondary{margin:4px 4px 4px 0}
+.feAnatomy{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 24px;background:#101115;border:1px solid var(--line);border-radius:12px;padding:6px}
+.feHuman,.feParts{overflow:auto;max-height:375px;scrollbar-width:thin;min-width:0;overscroll-behavior:contain}
+.feHuman{background:repeating-linear-gradient(0deg,transparent 0 41px,#ffffff08 41px 42px);display:grid;align-items:center}
+.feHuman svg{margin:auto;max-width:none;min-width:100%}.feHuman [data-muscle]{cursor:pointer;transition:fill .3s ease}.feHuman [data-muscle]:hover{stroke:#fff}
+.feParts{position:relative}.feParts button{width:100%;font-size:.82rem;text-align:left;justify-content:flex-start;padding:7px 4px;min-height:43px;gap:6px;border-bottom:1px solid #29292c;line-height:1.2;overflow-wrap:anywhere}
+.feParts button[aria-pressed=true]{background:#34353c;border-radius:6px;font-weight:bold}.feParts i{flex:0 0 22px;line-height:22px;text-align:center;border-radius:50%;color:white;font-style:normal;text-shadow:0 1px 3px #000,0 0 3px black;font-weight:bold}
+.feGraph,.feHeat{overflow:auto;gap:4px;margin:16px 0;scrollbar-width:thin}
+.feGraph{display:flex;align-items:end}.feGraph span{min-width:64px;display:grid;gap:6px;text-align:center;flex:1}.feGraph i{display:block;min-height:1px;background:var(--acid);border-radius:3px 3px 0 0}.feGraph small{font-size:.7rem}
+.feHeat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,36px);grid-auto-columns:36px}
+.feHeat button{font-size:.72rem;border-radius:5px;background:#292b31;color:#cbccd2}.feHeat .heat1{background:#7c2830;color:#fff}.feHeat .heat2{background:#b93441;color:white}.feHeat .heat3{background:#ff8187;color:#131318}
+.feMedals{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:10px;margin-top:15px}
+.feMedals button,.feInspect{display:flex;flex-direction:column;gap:9px;align-items:center;min-width:0;text-align:center;padding:14px 7px;border:1px solid var(--line);border-radius:10px;background:#101114}
+.feMedals button{justify-content:flex-start;font-size:.9rem}.feMedals button:not(.earned) .medal{filter:grayscale(1);opacity:.52}
+.medal{width:100%;max-width:136px;height:auto;filter:drop-shadow(0 3px 4px #0007)}
+.feInspect{position:relative;isolation:isolate;overflow:hidden;justify-content:center;min-height:55dvh;padding:24px 12px;background:radial-gradient(ellipse at center,#34343a 0,#18181c 39%,#0b0c0f 82%)}
+.feInspect .medal{max-width:min(390px,78vw);animation:forgeRise .48s ease-out}
+.feInspect .medal.r5{animation:forgeBurn 3s ease-in-out infinite alternate}
+.feInspect:before,.feInspect:after{content:"";position:absolute;z-index:-1;inset:-20%;background:radial-gradient(#ffcc9b95 .8px,transparent 1.7px) 0 0/73px 97px;animation:forgeEmber 6s ease-out infinite}
+.feInspect:after{background-size:99px 63px;animation-delay:-3s}
+.feFull[open]{width:min(820px,100%);height:100dvh;max-height:100dvh;border-radius:0}
+.feBest{color:var(--acid);font-weight:700;animation:forgeRise .38s ease-out}
+@keyframes forgeRise{from{transform:translateY(10px) scale(.96);opacity:.3}}
+@keyframes forgeEmber{0%,100%{opacity:0}50%{opacity:.6}to{transform:translate(8px,-66px)}}
+@keyframes forgeBurn{to{filter:drop-shadow(0 0 13px #b8002c)}}
+.feIntro{padding:36px 15px 24px;background:linear-gradient(90deg,#0e1014f7,#1112166e),url(./art2.webp) center/cover;border-left:4px solid var(--acid)}
+.feIntro small,.feRecap>small{color:var(--acid);font-weight:bold;letter-spacing:.14em}.feIntro h2{margin-top:12px;font-size:clamp(1.55rem,5vw,2.2rem);text-transform:uppercase}
+.fePhoto,.feCover{display:block;width:100%;height:auto;max-height:68dvh;object-fit:contain;border-radius:12px;margin:10px 0}
+.feCover{aspect-ratio:3;object-fit:cover}.feAvatar,.feFace{border-radius:50%;object-fit:cover;border:2px solid var(--card);width:46px;height:46px}
+.feFace{width:94px;height:94px}.feCover+.feFace{margin:-48px 0 0 16px;position:relative}
+.fePins:empty{display:none}.fePins span{width:82px;text-align:center}.fePins svg{max-width:65px;margin:auto}
+.fePost{border-bottom:1px solid var(--line);padding:12px 2px;overflow-wrap:anywhere}.feBy>div{flex:1;min-width:0}.fePost h3{margin:10px 0}
+.fePost progress{display:block;accent-color:var(--acid);width:100%;margin:10px 0}.feText{white-space:pre-wrap}
+.fePost .small,.feFold button,.menu.full{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+dialog label input[type=color]{height:44px}.feStill *,.feStill :before,.feStill :after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(max-width:1100px){nav{gap:10px}nav button{font-size:.83rem}}
+@media(max-width:900px){nav{gap:0}nav button{font-size:clamp(.59rem,2.75vw,.76rem);padding-inline:1px;min-width:0}nav button[data-a=feCommunity]{flex:1.24}}
+@media(max-width:460px){.feHuman svg[style*="350px"]{height:auto!important;width:100%}.feParts{max-height:300px}.feParts button{font-size:.73rem}.feMedals{grid-template-columns:1fr 1fr}.feQuick>small{display:none}.feBar>button{padding:9px 11px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.feThumb{display:block;width:min(100%,300px);height:auto;max-height:300px;object-fit:contain;border-radius:9px;margin:10px auto}
+#feCount{display:flex;justify-content:flex-end;margin:10px 0}#feCount button{min-height:44px}#fiscalPanel[hidden]{display:none}
+.feWindow{border:1px solid #8884;border-radius:10px;margin:12px 0;padding:15px;background:linear-gradient(125deg,#6768751c,#13141650)}
+.feWindow>strong{display:block;font:italic 700 36px/1.25 "Barlow Condensed",sans-serif}
+.feTrack{position:relative;height:10px;border-radius:6px;background:#74778052;margin:15px 2px 10px}
+.feTrack span{background:repeating-linear-gradient(125deg,#8ca49b 0 3px,#365047 3px 6px);position:absolute;inset:0 0 0 auto;border-radius:4px}
+.feTrack b{height:22px;position:absolute;width:4px;top:-6px;transform:translateX(-50%);background:#fff;box-shadow:0 0 8px #111;border-radius:3px}
+.feDiff{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;border-bottom:1px solid #7775;padding:12px 0}.feDiff span{color:#d4d5d9}
+@media(prefers-reduced-motion:no-preference){.feInspect .feRune{animation:feFlare 2.6s ease-in-out infinite alternate}}@keyframes feFlare{to{fill:#ffdcb3;stroke:#ed143e;stroke-width:2}}
+.feSignal{background:linear-gradient(150deg,#242529,#101012 60%);padding:18px;border:1px solid #fff2;border-top:2px solid #9d2733;border-radius:12px;margin:12px 0}
+.feSignal h3{margin:6px 0;font-size:1.3rem;overflow-wrap:anywhere}.feSignal>small{font-weight:700;letter-spacing:.12em;color:#eb9c9c}.feSignal button{margin-top:8px;min-height:46px}
+
+/* Salão da Forja: coleção, raridades e progresso real */
+.feCollection{border:1px solid #705c3b;border-radius:14px;background:linear-gradient(155deg,#211c15,#111216 56%);padding:17px;margin:14px 0 20px;--badge-color:#edc070;color:#f5f1e9}
+.feCollection h2{font-size:2.25rem;margin:4px 0;font-variant-numeric:tabular-nums;line-height:1}.feCollection h2 span{font-size:1.1rem;color:#b8ae9d;font-weight:400}
+.feCollection>.between>strong{font-size:1.5rem;color:#edc070}.feCollection>.between small{color:#d6b779;font-weight:700;font-size:.78rem}
+.feMedalMeter{height:6px;border-radius:8px;background:#39383c;overflow:hidden;width:100%;flex-shrink:0}
+.feMedalMeter i{display:block;height:100%;background:var(--badge-color,#edc070);border-radius:8px}
+.feRankSummary{display:grid;grid-template-columns:repeat(auto-fit,minmax(91px,1fr));gap:7px;margin:15px 0 10px}
+.feRaritySummary{display:flex;flex-direction:column;align-items:flex-start;background:#111216;border:1px solid var(--line);border-top:2px solid var(--badge-color);padding:10px;border-radius:7px;min-width:0;color:#eee}
+.feRaritySummary span{color:var(--badge-color);font-size:.8rem}.feRaritySummary strong{font-size:1.02rem}
+.feMedalSection{margin-bottom:24px}.feMedalSection h3{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 12px;font-size:1.02rem}.feMedalSection h3 small{color:var(--muted);font-weight:500}
+.fePinnedMedals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fePinnedMedals button{display:grid;justify-items:center;grid-template-rows:auto 1fr;align-items:start;gap:6px;background:#14151a;padding:8px;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}
+.fePinnedMedals small{font-size:.8rem;color:#e0dce0}.fePinnedMedals .medal{max-width:78px}
+.feNextMedal{display:flex;align-items:center;gap:12px;width:100%;padding:8px;text-align:left;border:1px solid var(--line);border-radius:8px;background:#14151a;margin-bottom:8px;color:#f4f4f4}
+.feNextMedal .medal{width:62px;flex:0 0 62px}.feNextMedal span{flex:1;display:grid;gap:6px;min-width:0}.feNextMedal small{color:#bbb;font-size:.8rem}
+.feMedalSection .pair{margin:10px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.feMedalSection select,.feMedalSection input{width:100%;min-width:0}
+.feMedals{grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:10px}
+.feMedals .feBadgeCard{justify-content:flex-start;position:relative;border-top:3px solid var(--badge-color);background:radial-gradient(ellipse at center top,#25262e,#101114 67%);color:#f4f4f4;overflow:hidden;padding:10px 9px;gap:8px;min-height:220px}
+.feMedals .feBadgeCard.earned{border-color:var(--badge-color);background:radial-gradient(ellipse at center top,#33323a,#111216 72%)}.feMedals .feBadgeCard.locked .medal{filter:saturate(.32);opacity:.66}
+.feMedals .feBadgeCard b{font-size:.88rem;line-height:1.25;overflow-wrap:anywhere}.feRank{display:block;color:var(--badge-color);font-size:.78rem;letter-spacing:.035em;font-weight:700}
+.feBadgeCard small{color:#c2c1c8;font-size:.75rem;line-height:1.25}.feBadgeXp{margin-top:auto;font-size:.8rem;font-weight:700;color:var(--badge-color)}
+.feBadgeCard.earned .medal.r4,.feBadgeCard.earned .medal.r5{filter:drop-shadow(0 0 9px var(--badge-color))}
+.feInspect .feMedalMeter{width:min(320px,100%)}.feInspect .feRank{font-size:.95rem}
+.feNoMedals{grid-column:1/-1;text-align:center;padding:20px;color:#bdbbc3}
+@media(max-width:370px){.feMedals{grid-template-columns:repeat(2,minmax(0,1fr))}.feCollection{padding:12px}.feNextMedal .medal{width:48px;flex-basis:48px}}
+@media(prefers-reduced-motion:reduce){.feInspect .medal,.feInspect:before,.feInspect:after{animation:none}}
+
+.feMentorReport{margin:14px 0;padding:14px 12px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(145deg,#202125,#111216);color:#eee}
+.feMentorReport>small{display:block;font-size:.76rem;font-weight:700;letter-spacing:.06em;color:var(--acid)}
+.feMentorReport h3{font-size:1.15rem;line-height:1.25;margin:9px 0}.feMentorReport p{font-size:.9rem;line-height:1.5;color:#c8c8cf}
+.feMentorReport .feFold{background:#15161a;margin-top:8px}
+.feMentorTag{display:inline-block;border:1px solid #747780;border-radius:5px;padding:5px 8px;font-size:.82rem;font-weight:700;color:#ddd}
+.feMentorTag.up{border-color:#4b9c73;color:#9de1bc}.feMentorTag.down{border-color:#b78942;color:#edca8c}.feMentorTag.mixed{border-color:#777b91;color:#c9cde0}
+.feMentorEvidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}.feMentorEvidence>div{display:grid;gap:4px;background:#101115;padding:10px 8px;border:1px solid var(--line);border-radius:7px}.feMentorEvidence small,.feMentorEvidence span{font-size:.8rem;color:#b8bac3}.feMentorEvidence b{font-size:.88rem}
+.feMentorDelta{font-size:.85rem;color:#e2e2e7;margin-top:8px}.feCycleWeek{padding:10px;background:#111216;border:1px solid var(--line);border-radius:8px;margin:8px 0}
+.feCycleWeek .between{gap:6px;flex-wrap:wrap}.feCycleWeek .feMedalMeter{margin:8px 0}.feCycleWeek small{color:#ccc;font-size:.8rem}

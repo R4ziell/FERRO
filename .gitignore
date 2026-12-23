@@ -1,25 +1,32 @@
-# dependências e saídas de build
+# Dependências, builds e pacotes gerados
 node_modules/
 dist/
-
-# segredos e chaves de assinatura (nunca versionar)
-.env
-.env.*
-*.keystore
-*.jks
-*.p12
-*.mobileprovision
-google-services.json
-GoogleService-Info.plist
-local.properties
-
-# pacotes gerados
 *.apk
 *.aab
 *.ipa
 *.zip
 
-# editor e sistema
+# Dados locais, configurações e chaves de assinatura
+.ferro/
+.wrangler/
+.dev.vars*
+.env*
+!.env.example
+*.keystore
+*.jks
+*.p12
+*.pem
+*.mobileprovision
+google-services.json
+GoogleService-Info.plist
+local.properties
+
+# Testes
+coverage/
+test-results/
+playwright-report/
+
+# Editores e sistema
 .DS_Store
 Thumbs.db
 .idea/

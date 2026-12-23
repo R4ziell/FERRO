@@ -1,0 +1,74 @@
+.access{max-width:390px}.entrance:has(.access){max-width:980px;margin:4vh auto;padding:clamp(18px,5vw,34px);border-top:3px solid #ae252c;background:radial-gradient(ellipse at 95% 0,#34171b55,transparent 60%),#151619}
+.gate .entrance:has(.access) h1{font-size:clamp(40px,10vw,60px);line-height:.95;margin:12px 0 20px}
+.access,.authLinks,#credentials,#inviting,.coachForm,.coachForm section,.coachForm details[open]{display:grid;gap:12px;min-width:0}
+.access{gap:16px}
+.authLinks,.coachGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.access a{color:var(--text);text-underline-offset:4px;font-size:.9rem}
+.access small,.coachForm small{display:block;line-height:1.55}
+#credentials input:not([type=checkbox]),.coachForm :is(input,textarea,select):not([type=checkbox]),#inviting input{font-size:16px;width:100%;min-width:0}
+.checkLine{display:flex;align-items:center;gap:10px;line-height:1.32;min-height:36px;cursor:pointer;font-weight:400;color:#e1e1e6;overflow-wrap:anywhere}
+.checkLine input[type=checkbox]{flex:0 0 19px;width:19px;height:19px;margin:0;accent-color:#ae252c}
+#accessError{color:#ff9f9f;font-size:.93rem}
+#accessError:empty{display:none}
+#credentials details,#inviting,.coachForm section,.coachForm details{padding:15px;border:1px solid #36373d;background:#131417;border-radius:10px}
+summary{cursor:pointer;line-height:1.5;font-weight:bold}
+.coachForm{margin-top:16px;grid-template-columns:minmax(0,1fr)}
+.coachForm label{min-width:0}
+.coachForm input[type=range]{display:block;accent-color:#c7373e;padding:0;height:26px;background:none;border:none;margin-top:8px}
+.coachForm select[name^=scope]{color:#c5c6cc;font-size:.9rem}
+.coachForm textarea{height:auto;min-height:80px;resize:vertical}
+.coachForm textarea[name=q18]{min-height:230px}
+.coachForm .primary{position:sticky;bottom:0;z-index:1;box-shadow:0 0 20px #07080999}
+.coachLive{display:flex;align-items:center;gap:12px;background:#191a1f;padding:14px;border-radius:10px;border-left:3px solid #696d73;font-size:.93rem;margin-bottom:16px}
+.coachLive .mask{width:28px;flex-shrink:0}
+.coachLive span,.fiscalQuote span{flex:1;overflow-wrap:anywhere;white-space:pre-wrap}
+.coachLive:has(#coachLive:empty){display:none}
+.coachReplies{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.coachReplies button{font-size:.86rem;text-align:left;min-height:40px}
+[data-tone=soft]{color:#cbdbd3}
+[data-tone=brutal]{color:#ffb29f}
+.coachLive[data-tone=heavy],.fiscalQuote:has([data-tone=heavy]){background:linear-gradient(110deg,#240506,#080808 65%);border-left:3px solid #cb1721;color:#ffeded}
+.coachForm :is(details,section) {animation:coachIn .18s ease-out}
+@keyframes coachIn{from{opacity:.65;transform:translateY(3px)}}
+@media(max-width:420px){.coachGrid:has(.checkLine){grid-template-columns:minmax(0,1fr)}.coachLive{flex-wrap:wrap}.coachLive span{min-width:70%}.coachLive button{width:100%}.entrance:has(.access){margin-top:0}.coachReplies button{padding-inline:10px}.authLinks{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.coachForm :is(details,section){animation:none}}
+
+/* Agenda */
+.agStrip{padding:14px 20px;margin:16px 0;border-left:3px solid #be2935}
+.agMain{font:italic 700 1.6rem Barlow,Impact,sans-serif;text-transform:uppercase;min-height:42px}
+.agMain svg{color:var(--acid)}
+.agActions{margin:10px 0;align-items:center}
+.agActions:empty{display:none}
+.agActions small{display:block;flex:1 1 170px}
+.agActions button,.agPanel .secondary{min-height:44px;overflow-wrap:anywhere;white-space:normal}
+.agStrip .agActions button{flex:1 1 180px}
+.agStrip .agActions{margin-bottom:0}
+.agStrip .agActions button:first-child{background:#302126}
+.agMode{width:100%;display:grid;text-align:left;justify-content:stretch;padding:18px;margin:10px 0;border-radius:12px;border:1px solid #38393e;background:linear-gradient(120deg,#24252b,#17181b)}
+.agMode strong{font:italic 700 1.6rem Barlow,Impact,sans-serif}
+.agMode span{font-weight:400;line-height:1.5;color:#c4c5cd}
+.agMode:hover,.agMode:focus-visible{border-color:var(--acid);background:#301c21}
+.agProgress{display:flex;gap:10px;align-items:center;color:#ccc;font-size:.9rem;flex-wrap:wrap;padding:12px 0}
+.agProgress strong{color:white;font:italic 700 2rem Barlow,Impact,sans-serif}
+.agProgress progress{height:9px;flex:1 1 100px;accent-color:#e23c49}
+.agDay{display:grid;grid-template-columns:60px minmax(0,1fr);background:#111215;border:1px solid #303137;border-radius:12px;margin:8px 0;overflow:hidden}
+.agDay>button{display:grid;align-content:center;gap:0;text-transform:uppercase;color:#b9bac3;background:#202126;font-size:.8rem;min-height:64px}
+.agDay>button strong{font:italic 700 1.65rem Barlow,sans-serif;color:white}
+.agDay>div{padding:5px;display:grid;gap:5px}
+.agItem{display:flex;background:linear-gradient(90deg,#232429,#191a1d);border-radius:7px;border-left:3px solid var(--ag);align-items:stretch;min-width:0}
+.agItem button,.agEmpty{display:grid;justify-content:stretch;text-align:left;flex:1;min-height:48px;gap:3px;padding:10px;overflow-wrap:anywhere}
+.agEmpty{color:#bcbcc4;align-content:center;font-size:.9rem;font-weight:400}
+.agItem small,.agSession small{font-weight:400;line-height:1.4;display:block}
+.agHandle{touch-action:none;user-select:none;cursor:grab;display:grid;place-items:center;color:#babac0;min-width:44px;font-size:1.5rem}
+.agToday{border-color:#b9323d}.agToday>button{background:#9b1d29;color:white}
+.agMoving,.agDrop{outline:2px solid #ffb568;outline-offset:-3px}
+.agDrop>button{background:#623821}
+.agSession{display:grid;gap:6px;background:#111216;padding:14px;border-radius:10px;margin-bottom:10px;overflow-wrap:anywhere}
+.agSession strong{font-size:1.1rem}
+.agWarn{color:#ffcd92;padding:12px;background:#382515;border-radius:8px}
+.agMonth button{flex-direction:column;gap:2px;min-height:51px;padding:2px}
+.agMonth button small{color:#f7c3b3;font-size:.72rem;height:15px}
+.agMonth .liftDay small{color:white}
+.agPanel>.between{text-align:center;gap:5px}
+.agPanel>.between .secondary{padding:8px;font-size:.85rem}
+@media(max-width:500px){.agPanel>.between b{font-size:.83rem}.agDay{grid-template-columns:48px minmax(0,1fr)}.agStrip{padding:10px}.agMain{font-size:1.32rem}.agStrip .between .secondary{font-size:.83rem;padding:8px}.agStrip .agActions button{flex:1 1 118px}.agMonth{gap:2px}.agPanel .agActions button{flex:1 1 110px}}
